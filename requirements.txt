@@ -1,0 +1,12 @@
+Flask
+pandas
+scikit-learn
+joblib
+gunicorn
+flask-cors
+xgboost
+lightgbm
+catboost
+matplotlib
+seaborn
+numpy
