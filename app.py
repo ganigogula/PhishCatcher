@@ -3,17 +3,9 @@ import joblib
 
 app = Flask(__name__)
 
+# Load model + vectorizer
 model = joblib.load("model.pkl")
-
-def extract_features(url):
-    return [
-        len(url),                 # URL length
-        url.count('.'),           # number of dots
-        url.count('@'),           # @ symbol
-        url.count('-'),           # hyphen
-        url.count('https'),       # https presence
-        url.count('http')         # http presence
-    ]
+vectorizer = joblib.load("vectorizer.pkl")
 
 @app.route("/")
 def home():
@@ -24,11 +16,13 @@ def predict():
     data = request.get_json()
     url = data["url"]
 
-    features = extract_features(url)
+    # Convert URL → vector
+    X = vectorizer.transform([url])
 
-    prediction = model.predict([features])[0]
+    # Predict
+    prediction = model.predict(X)[0]
 
-    result = "Phishing" if prediction == 1 else "Safe"
+    result = "🔴 Phishing" if prediction == 1 else "🟢 Safe"
 
     return jsonify({"result": result})
 
